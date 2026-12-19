@@ -199,15 +199,15 @@ Why these choices:
 
 ```mermaid
 flowchart LR
-    Browser["Browser / Cliente"] -->|HTTPS 443| Nginx["Nginx + ModSecurity WAF"]
+    Browser["Browser"] -->|HTTPS 443| Nginx["Nginx + ModSecurity WAF"]
     Nginx -->|"/ (React)"| Frontend["Frontend (Nginx static)"]
     Nginx -->|"/auth /users /forum /wallet /api/admin /health /socket.io"| Backend["Backend (NestJS)"]
-    Nginx -->|"/grafana/"| Grafana["Grafana (login obrigatório)"]
+    Nginx -->|"/grafana/"| Grafana["Grafana (login required)"]
     Nginx -->|"/kibana/"| Kibana["Kibana (login elastic)"]
-    Nginx -->|"/status"| Status["Página estática /status"]
+    Nginx -->|"/status"| Status["Static /status page"]
     Nginx -.->|"/prometheus/ -> 404"| Blocked["Bloqueado publicamente"]
 
-    Backend <-->|Lê segredos via AppRole TLS| Vault["HashiCorp Vault (Raft)"]
+    Backend <-->|Reads secrets via AppRole over TLS| Vault["HashiCorp Vault (Raft)"]
     Backend <-->|app_user DML| Postgres["PostgreSQL 16"]
     Backend <-->|Rate limit counters| Redis["Redis 8"]
     Grafana -->|Queries internas| Prometheus["Prometheus"]
